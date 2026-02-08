@@ -1,0 +1,28 @@
+{% extends "layouts/base.html" %}
+{% block title %}
+    Clientes
+{% endblock title %}
+{% block main %}
+    <h1>Clientes</h1>
+    <a href="{% url "client-add" %}">Añadir cliente</a>
+    {% if object_list %}
+        {% for client in object_list %}
+            <div>
+                <h2>{{ client.full_name }}</h2>
+                <ul>
+                    <li>
+                        <a href="{% url "client-detail" client.id %}">Detalles</a>
+                    </li>
+                    <li>
+                        <a href="{% url "client-update" client.id %}">Editar</a>
+                    </li>
+                    <li>
+                        <a href="{% url "client-delete" client.id %}">Eliminar</a>
+                    </li>
+                </ul>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No hay clientes registrados.</p>
+    {% endif %}
+{% endblock main %}

@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% block title %}
+    Detalles del cliente
+{% endblock title %}
+{% block main %}
+    <p>{{ client.full_name }}</p>
+    <p>{{ client.id_type }}-{{ client.id_number }}</p>
+    <p>{{ client.phone_number }}</p>
+    <p>{{ client.email }}</p>
+    <p>
+        <a href="{% url "client-list" %}">Volver</a>
+    </p>
+{% endblock main %}

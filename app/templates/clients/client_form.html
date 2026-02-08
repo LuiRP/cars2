@@ -1,0 +1,23 @@
+{% extends "layouts/base.html" %}
+{% block title %}
+    {% if object %}
+        Editar cliente
+    {% else %}
+        Crear cliente
+    {% endif %}
+{% endblock title %}
+{% block main %}
+    {% if object %}
+        <h1>Editar cliente</h1>
+    {% else %}
+        <h1>Crear cliente</h1>
+    {% endif %}
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Guardar">
+        <p>
+            <a href="{% url "client-list" %}">Cancelar</a>
+        </p>
+    </form>
+{% endblock main %}

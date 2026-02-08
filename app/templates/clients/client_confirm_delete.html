@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block title %}
+    Eliminar cliente
+{% endblock title %}
+{% block main %}
+    <form action="" method="post">
+        {% csrf_token %}
+        <p>¿Esta seguro de eliminar este cliente?</p>
+        <input type="submit" value="Eliminar">
+        <p>
+            <a href="{% url "client-list" %}">Volver</a>
+        </p>
+    </form>
+{% endblock main %}
