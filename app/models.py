@@ -70,3 +70,14 @@ class Car(models.Model):
         default=State.not_ready,
         max_length=50,
     )
+
+
+class Task(models.Model):
+    car = models.ForeignKey(
+        "app.Car", verbose_name=_("Vehiculo"), on_delete=models.CASCADE
+    )
+    description = models.TextField(_("Descripción de la tarea"))
+    done = models.BooleanField(_("Completado"))
+    completion_date = models.DateTimeField(
+        _("Fecha de completación de la tarea"), auto_now=False, auto_now_add=False
+    )
