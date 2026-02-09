@@ -46,7 +46,27 @@ class Client(models.Model):
             )
         ],
     )
-    email = models.EmailField(_("Correo electrónico"), max_length=255)
+    email = models.EmailField(
+        _("Correo electrónico"), max_length=255, blank=True, null=True
+    )
 
     def __str__(self):
         return f"{self.full_name} {self.id_type}-{self.id_number}"
+
+
+class Car(models.Model):
+    class State(models.TextChoices):
+        ready = "ready", "Listo para ser recogido"
+        not_ready = "not_ready", "Se le estan realizando arreglos"
+
+    client = models.ForeignKey(
+        "app.Client", verbose_name=_("Cliente"), on_delete=models.PROTECT
+    )
+    description = models.TextField(_("Descripción basica del auto"))
+    license_plate = models.CharField(_("Número de placa"), max_length=50)
+    ready = models.CharField(
+        _("Estado del vehiculo en el taller"),
+        choices=State,
+        default=State.not_ready,
+        max_length=50,
+    )
