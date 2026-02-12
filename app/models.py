@@ -81,3 +81,17 @@ class Task(models.Model):
     completion_date = models.DateTimeField(
         _("Fecha de completación de la tarea"), auto_now=False, auto_now_add=False
     )
+
+
+class Image(models.Model):
+    car = models.ForeignKey(
+        "app.Car", verbose_name=_("Vehiculo"), on_delete=models.CASCADE
+    )
+    image_url = models.ImageField(
+        _("Imagen"),
+        upload_to=None,
+        height_field=None,
+        width_field=None,
+        max_length=None,
+    )
+    description = models.TextField(_("Descripción de la imagen"))
